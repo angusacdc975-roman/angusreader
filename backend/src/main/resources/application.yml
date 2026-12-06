@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: angusreader-backend
+  # Підтягує змінні з файлу .env (той самий формат, що і в Node-версії), якщо він існує
+  config:
+    import: optional:file:.env[.properties]
+  data:
+    mongodb:
+      uri: ${MONGODB_URI}
+      auto-index-creation: true
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 500MB   # до 200 сторінок розділу за один запит
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: ${PORT:5000}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-days: 7
+  cloudinary:
+    cloud-name: ${CLOUDINARY_CLOUD_NAME:}
+    api-key: ${CLOUDINARY_API_KEY:}
+    api-secret: ${CLOUDINARY_API_SECRET:}
+    folder: angusreader_covers
+  pagination:
+    default-limit: 20
+    max-limit: 100

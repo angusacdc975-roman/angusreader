@@ -1,0 +1,12 @@
+cd C:\Users\Angus\Desktop\angusreader\backend
+
+cd C:\Users\Angus\Desktop\angusreader\frontend
+
+npm install
+npm start
+
+mongodb+srv://Angus_db_user:6coz-zjei-ms9a@cluster0.wbtptwz.mongodb.net/?appName=Cluster0
+
+https://angusreader.vercel.app
+
+(Маленька ремарка для локального тестування): Оскільки ти додав ключі від Cloudinary тільки на сайт Render, воно ідеально запрацює в інтернеті. Але якщо ти захочеш запустити бекенд локально на комп'ютері, тобі треба буде додати ці три рядки CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY і CLOUDINARY_API_SECRET у свій локальний файл .env у папці бекенду.
